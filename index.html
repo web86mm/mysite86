@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>کافه الماس | قهوه تخصصی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== متغیرهای رنگ ===== */
+    :root {
+      --bg: #fdf2f8;
+      --surface: #ffffff;
+      --text: #2d1e17;
+      --muted: #7a6a5d;
+      --primary: #5b3a29;
+      --accent: #c49a6c;
+      --border: #eadbc8;
+      --shadow: 0 10px 30px rgba(91,58,41,0.12);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #1a1310;
+      --surface: #241a15;
+      --text: #f5e9dc;
+      --muted: #b8a594;
+      --primary: #e0b784;
+      --accent: #c49a6c;
+      --border: #3a2a20;
+      --shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    /* ===== ریست ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.9;
+      transition: background .3s, color .3s;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ===== هدر ===== */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--surface) 85%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1100px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px; gap: 12px;
+    }
+    .logo {
+      font-weight: 900; font-size: 22px; color: var(--primary);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-links { display: flex; gap: 20px; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+    .icon-btn {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--text); width: 40px; height: 40px; border-radius: 50%;
+      cursor: pointer; font-size: 18px; display: grid; place-items: center;
+      transition: .2s;
+    }
+    .icon-btn:hover { background: var(--accent); color: #fff; }
+    .menu-toggle { display: none; }
+
+    /* ===== هیرو ===== */
+    .hero {
+      min-height: 85vh;
+      display: grid; place-items: center;
+      text-align: center; padding: 60px 20px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(196,154,108,.45), transparent 45%),
+        radial-gradient(circle at 10% 90%, rgba(91,58,41,.5), transparent 45%),
+        linear-gradient(135deg, #2d1e17 0%, #5b3a29 100%);
+      color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: "☕"; position: absolute;
+      font-size: 380px; opacity: .06; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 700px; }
+    .hero h1 { font-size: clamp(32px, 6vw, 56px); font-weight: 900; margin-bottom: 14px; }
+    .hero p { color: #f1e4d6; font-size: 18px; margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 14px 30px; border-radius: 999px;
+      font-weight: 700; cursor: pointer; border: none;
+      transition: .3s; font-family: inherit; font-size: 15px;
+    }
+    .btn-primary { background: var(--accent); color: #2d1e17; }
+    .btn-primary:hover { background: #e0b784; transform: translateY(-3px); }
+    .btn-outline {
+      background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5);
+    }
+    .btn-outline:hover { background: #fff; color: #2d1e17; }
+
+    /* ===== بخش‌ها ===== */
+    section { max-width: 1100px; margin: auto; padding: 80px 20px; }
+    .section-head { text-align: center; margin-bottom: 40px; }
+    .section-head h2 { font-size: 32px; font-weight: 900; color: var(--primary); }
+    .section-head p { color: var(--muted); margin-top: 8px; }
+
+    /* ===== درباره ===== */
+    .about-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .feature {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; text-align: center;
+      box-shadow: var(--shadow); transition: .3s;
+    }
+    .feature:hover { transform: translateY(-6px); }
+    .feature .emoji { font-size: 40px; margin-bottom: 12px; display: block; }
+    .feature h3 { color: var(--primary); margin-bottom: 8px; }
+    .feature p { color: var(--muted); font-size: 14px; }
+
+    /* ===== منو ===== */
+    .tabs {
+      display: flex; justify-content: center; gap: 10px;
+      margin-bottom: 30px; flex-wrap: wrap;
+    }
+    .tab {
+      padding: 10px 24px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer; font-family: inherit;
+      font-weight: 500; transition: .2s;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .menu-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 6px;
+      transition: .3s;
+    }
+    .menu-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .menu-card .top { display: flex; justify-content: space-between; align-items: center; }
+    .menu-card h3 { color: var(--primary); font-size: 17px; }
+    .menu-card .icon { font-size: 26px; }
+    .menu-card p { color: var(--muted); font-size: 13px; }
+    .menu-card .price { color: var(--accent); font-weight: 700; margin-top: 8px; }
+
+    /* ===== گالری ===== */
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .gallery-item {
+      aspect-ratio: 1; border-radius: 18px;
+      display: grid; place-items: center; font-size: 60px;
+      cursor: pointer; transition: .3s; border: 1px solid var(--border);
+    }
+    .gallery-item:hover { transform: scale(1.04) rotate(-2deg); }
+    .g1 { background: linear-gradient(135deg, #8b5e3c, #c49a6c); }
+    .g2 { background: linear-gradient(135deg, #d9b38c, #f3e4d4); }
+    .g3 { background: linear-gradient(135deg, #5b3a29, #8b5e3c); }
+    .g4 { background: linear-gradient(135deg, #e0b784, #fff); }
+    .g5 { background: linear-gradient(135deg, #6b4632, #2d1e17); }
+    .g6 { background: linear-gradient(135deg, #c49a6c, #5b3a29); }
+
+    /* ===== رزرو ===== */
+    .reserve {
+      background: var(--surface); border-radius: 24px;
+      padding: 40px; box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .form-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 14px; font-weight: 500; color: var(--muted); }
+    .field input, .field select {
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-family: inherit; font-size: 14px;
+      transition: .2s;
+    }
+    .field input:focus, .field select:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(196,154,108,.2);
+    }
+    .form-submit { margin-top: 20px; width: 100%; }
+    .success-msg {
+      margin-top: 16px; padding: 14px; border-radius: 12px;
+      background: #d1fae5; color: #065f46; text-align: center;
+      display: none; font-weight: 500;
+    }
+
+    /* ===== تماس ===== */
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .contact-card .emoji { font-size: 32px; display: block; margin-bottom: 10px; }
+    .contact-card h3 { color: var(--primary); margin-bottom: 6px; font-size: 16px; }
+    .contact-card p { color: var(--muted); font-size: 14px; }
+
+    /* ===== فوتر ===== */
+    footer {
+      background: var(--primary); color: #f1e4d6;
+      text-align: center; padding: 30px 20px; font-size: 14px;
+    }
+    footer a { color: var(--accent); }
+
+    /* ===== انیمیشن ورود ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: .8s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===== موبایل ===== */
+    @media (max-width: 720px) {
+      .nav-links {
+        position: absolute; top: 100%; right: 0; left: 0;
+        flex-direction: column; background: var(--surface);
+        padding: 20px; gap: 14px; border-bottom: 1px solid var(--border);
+        transform: translateY(-20px); opacity: 0; pointer-events: none;
+        transition: .3s;
+      }
+      .nav-links.open { transform: none; opacity: 1; pointer-events: auto; }
+      .menu-toggle { display: grid; }
+      section { padding: 60px 16px; }
+      .reserve { padding: 24px; }
+      .hero::before { font-size: 240px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== هدر ===== -->
+  <header>
+    <div class="nav">
+      <div class="log☕ کافه الماس </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">درباره ما</a>
+        <a href="#menu">منو</a>
+        <a href="#gallery">گالری</a>
+        <a href="#reserve">رزرو میز</a>
+        <a href="#contact">تماس</a>
+      </nav>
+      <div style="display:flex; gap:8px;">
+        <button class="icon-btn" id="themeBtn" title="حالت شب/روز">🌙</button>
+        <button class="icon-btn menu-toggle" id="menuBtn" title="منو">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== هیرو ===== -->
+  <div class="hero">
+    <div class="hero-content">
+      <h1>یه فنجون آرامش، همین نزدیکی</h1>
+      <p>قهوهٔ تخصصی، کیک خانگی و چند ساعت آرامش بدون عجله — به کافه آرامش خوش اومدی.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-primary">دیدن منو</a>
+        <a href="#reserve" class="btn btn-outline">رزرو میز</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== درباره ===== -->
+  <section id="about" class="reveal">
+    <div class="section-head">
+      <h2>چرا کافه آرامش؟</h2>
+      <p>چند چیز که ما رو متفاوت می‌کنه</p>
+    </div>
+    <div class="about-grid">
+      <div class="feature">
+        <span class="emoji">🌱</span>
+        <h3>دانهٔ تازه</h3>
+        <p>قهوه‌ها هر هفته رست می‌شن و تازه به دستت می‌رسن.</p>
+      </div>
+      <div class="feature">
+        <span class="emoji">🏠</span>
+        <h3>فضای دنج</h3>
+        <p>مبلمان راحت، نور گرم و موسیقی ملایم برای آرامش.</p>
+      </div>
+      <div class="feature">
+        <span class="emoji">📚</span>
+        <h3>مناسب کار و مطالعه</h3>
+        <p>وای‌فای پرسرعت، پریز برق و میزهای بزرگ.</p>
+      </div>
+      <div class="feature">
+        <span class="emoji">🍰</span>
+        <h3>کیک خانگی</h3>
+        <p>همهٔ دسرها روزانه و با مواد تازه پخته می‌شن.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== منو ===== -->
+  <section id="menu" class="reveal">
+    <div class="section-head">
+      <h2>منوی کافه</h2>
+      <p>یکی رو انتخاب کن، بقیه‌ش با ما</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-cat="coffee">قهوه</button>
+      <button class="tab" data-cat="tea">چای و دمنوش</button>
+      <button class="tab" data-cat="dessert">دسر</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- ===== گالری ===== -->
+  <section id="gallery" class="reveal">
+    <div class="section-head">
+      <h2>گالری</h2>
+      <p>یه نگاهی به فضای کافه بنداز</p>
+    </div>
+    <div class="gallery">
+      <div class="gallery-item g1">☕</div>
+      <div class="gallery-item g2">🍰</div>
+      <div class="gallery-item g3">🪴</div>
+      <div class="gallery-item g4">🥐</div>
+      <div class="gallery-item g5">📖</div>
+      <div class="gallery-item g6">🎵</div>
+    </div>
+  </section>
+
+  <!-- ===== رزرو ===== -->
+  <section id="reserve" class="reveal">
+    <div class="section-head">
+      <h2>رزرو میز</h2>
+      <p>فرم رو پر کن، ما باهات تماس می‌گیریم</p>
+    </div>
+    <form class="reserve" id="reserveForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="name">نام و نام خانوادگی</label>
+          <input type="text" id="name" required placeholder="مثلاً سارا محمدی">
+        </div>
+        <div class="field">
+          <label for="phone">شماره تماس</label>
+          <input type="tel" id="phone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+        </div>
+        <div class="field">
+          <label for="date">تاریخ</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="field">
+          <label for="time">ساعت</label>
+          <input type="time" id="time" required>
+        </div>
+        <div class="field">
+          <label for="guests">تعداد نفرات</label>
+          <select id="guests" required>
+            <option value="">انتخاب کن</option>
+            <option value="1">۱ نفر</option>
+            <option value="2">۲ نفر</option>
+            <option value="3">۳ نفر</option>
+            <option value="4">۴ نفر</option>
+            <option value="5+">بیشتر از ۴ نفر</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary form-submit">ثبت رزرو</button>
+      <div class="success-msg" id="successMsg">
+        ✅ رزروت ثبت شد! به‌زودی باهات تماس می‌گیریم.
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== تماس ===== -->
+  <section id="contact" class="reveal">
+    <div class="section-head">
+      <h2>تماس با ما</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="emoji">📍</span>
+        <h3>آدرس</h3>
+        <pتهران نازی اباد کوچه مدنی پلاک ۹</p>
+      </div>
+      <div class="contact-card">
+        <span class="emoji">📞</span>
+        <h3>تلفن</h3>
+        <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+      </div>
+      <div class="contact-card">
+        <span class="emoji">🕒</span>
+        <h3>ساعت کاری</h3>
+        <p>هر روز ۹ صبح تا ۱۱ شب</p>
+      </div>
+      <div class="contact-card">
+        <span class="emoji">📷</span>
+        <h3>اینستاگرام</h3>
+        <p>@cafe_almas</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 کافه الماس — ساخته‌شده با ❤️ در ایران
+  </footer>
+
+  <!-- ===== اسکریپت ===== -->
+  <script>
+    /* --- داده‌های منو --- */
+    const MENU = {
+      coffee: [
+        { name: "اسپرسو", desc: "قهوهٔ غلیظ و تازه", price: "۲۰۰,۰۰۰", icon: "☕" },
+        { name: "آمریکانو", desc: "اسپرسو با آب گرم", price: "۳۲۰,۰۰۰", icon: "☕" },
+        { name: "کاپوچینو", desc: "اسپرسو با شیر بخارپز و فوم", price: "۲۰۰,۰۰۰", icon: "☕" },
+        { name: "لاته", desc: "قهوهٔ ملایم با شیر فراوان", price: "۲۱۰,۰۰۰", icon: "🥛" },
+        { name: "موکا", desc: "قهوه با شکلات و خامه", price: "۲۲۰,۰۰۰", icon: "🍫" },
+        { name: "فلت‌وایت", desc: "اسپرسو با شیر مخملی", price: "۳۵۰,۰۰۰", icon: "☕" }
+      ],
+      tea: [
+        { name: "چای ماسالا", desc: "چای گرم با ادویهٔ هندی", price: "۷۰,۰۰۰", icon: "🫖" },
+        { name: "چای سبز", desc: "چای سبز ژاپنی", price: "۶۰,۰۰۰", icon: "🍵" },
+        { name: "دمنوش بابونه", desc: "آرام‌بخش و طبیعی", price: "۶۵,۰۰۰", icon: "🌼" },
+        { name: "دمنوش آرامش", desc: "ترکیب گل‌های طبیعی", price: "۷۵,۰۰۰", icon: "🌸" }
+      ],
+      dessert: [
+        { name: "چیزکیک", desc: "چیزکیک نرم و خامه‌ای", price: "۱۰۵,۰۰۰", icon: "🍰" },
+        { name: "کیک شکلاتی", desc: "کیک خانگی با شکلات تلخ", price: "۹۵,۰۰۰", icon: "🍫" },
+        { name: "براونی", desc: "براونی گرم با گردو", price: "۸۵,۰۰۰", icon: "🍪" },
+        { name: "تیرامیسو", desc: "دسر ایتالیایی با قهوه", price: "۱۱۰,۰۰۰", icon: "🍮" }
+      ]
+    };
+
+    /* --- رندر منو --- */
+    const menuGrid = document.getElementById("menuGrid");
+
+    function renderMenu(cat) {
+      menuGrid.innerHTML = MENU[cat].map(item => `
+        <div class="menu-card">
+          <div class="top">
+            <h3>${item.name}</h3>
+            <span class="icon">${item.icon}</span>
+          </div>
+          <p>${item.desc}</p>
+          <span class="price">${item.price} تومان</span>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderMenu(tab.dataset.cat);
+      });
+    });
+
+    renderMenu("coffee");
+
+    /* --- حالت شب/روز --- */
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("theme") || "light";
+    document.documentElement.dataset.theme = savedTheme;
+    themeBtn.textContent = savedTheme === "dark" ? "☀️" : "🌙";
+
+    themeBtn.addEventListener("click", () => {
+      const cur = document.documentElement.dataset.theme;
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("theme", next);
+      themeBtn.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    /* --- منوی موبایل --- */
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    navLinks.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    /* --- فرم رزرو --- */
+    const form = document.getElementById("reserveForm");
+    const successMsg = document.getElementById("successMsg");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      successMsg.style.display = "block";
+      form.reset();
+      setTimeout(() => { successMsg.style.display = "none"; }, 5000);
+    });
+
+    /* --- انیمیشن ورود --- */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
